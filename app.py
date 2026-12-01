@@ -24,5 +24,15 @@ def sitemap():
 </urlset>"""
     return Response(xml, mimetype="application/xml")
 
+@app.route("/sitemap")
+def html_sitemap():
+    pages = [
+        {"name": "Home", "url": "/", "desc": "Main landing page and feature overview."},
+        {"name": "HTML Sitemap", "url": "/sitemap", "desc": "Human-readable directory of all pages on this site."},
+        {"name": "XML Sitemap", "url": "/sitemap.xml", "desc": "Machine-readable sitemap for search engine crawlers."},
+        {"name": "Robots.txt", "url": "/robots.txt", "desc": "Crawler indexing rules for Google and other bots."},
+    ]
+    return render_template("sitemap.html", pages=pages)
+
 if __name__ == "__main__":
     app.run(debug=True)

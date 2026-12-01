@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Sitemap | My Flask Website{% endblock %}
+{% block description %}Browse all pages and SEO resources available on My Flask Website.{% endblock %}
+
+{% block content %}
+  <section class="hero" style="padding: 2.5rem 2rem; margin-bottom: 2rem;">
+    <span class="badge">Site Directory</span>
+    <h1>Website Sitemap</h1>
+    <p class="subtitle" style="margin-bottom: 0;">
+      Quickly navigate to every page and search engine resource on this site.
+    </p>
+  </section>
+
+  <section class="grid">
+    {% for page in pages %}
+      <article class="card">
+        <h3><a href="{{ page.url }}" style="color: var(--primary); text-decoration: none;">{{ page.name }}</a></h3>
+        <p style="margin-bottom: 1rem;">{{ page.desc }}</p>
+        <a href="{{ page.url }}" class="btn btn-secondary" style="padding: 0.45rem 1rem; font-size: 0.9rem;">
+          Open {{ page.url }} &rarr;
+        </a>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

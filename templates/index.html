@@ -5,12 +5,37 @@
 
 {% block content %}
   <section class="hero">
+    <span class="badge">Live on Render &bull; SEO Ready</span>
     <h1>Welcome to My Website</h1>
-    <p>This site is powered by Python Flask and ready for Render deployment.</p>
+    <p class="subtitle">
+      A fast, responsive web application powered by Python Flask, built with clean semantic HTML and modern CSS.
+    </p>
+    <div class="hero-actions">
+      <a href="#features" class="btn btn-primary">Explore Features</a>
+      <a href="/sitemap.xml" class="btn btn-secondary">View Sitemap</a>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>About This Project</h2>
-    <p>It includes semantic HTML, mobile responsiveness, robots.txt, and an XML sitemap out of the box.</p>
+  <section id="features" class="features">
+    <h2>What's Inside</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="icon">⚡</div>
+        <h3>Fast & Lightweight</h3>
+        <p>Served via Gunicorn and Flask with zero heavy frameworks, ensuring quick load times on mobile and desktop.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">🔍</div>
+        <h3>Built-in SEO</h3>
+        <p>Configured with structured headings, meta descriptions, robots.txt, and an automatic XML sitemap.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Adapts smoothly to any screen size using modern CSS Grid and Flexbox layouts.</p>
+      </article>
+    </div>
   </section>
 {% endblock %}
